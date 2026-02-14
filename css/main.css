@@ -1,0 +1,645 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap');
+
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+    --primary-color: #5635DD;
+    --secondary-color: #7A5AF5;
+    --dark-bg: #0a0a0a;
+    --dark-surface: #121212;
+    --text-color: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --white: #ffffff;
+    --accent: #00d4ff; /* Cyan accent for vibrancy */
+    
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    
+    --transition: all 0.3s ease;
+    --container-width: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /*width & height of element is included padding and border*/
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;/*any element is extends beyond the width element's content will be cut off*/
+}
+
+/* =========================================
+   2. UTILITIES & COMPONENTS
+   ========================================= */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-center { text-align: center; }
+
+.highlight {
+    color: var(--primary-color);
+    position: relative;
+    display: inline-block;
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 3rem; /* Increased margin*/
+    color: var(--white);
+    text-transform: capitalize;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-top: -2.5rem;
+    margin-bottom: 4rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;/*14.4px*/
+    transition: var(--transition);
+    cursor: pointer; /*type of cursor mouse when hover*/
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(86, 53, 221, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    border-color: var(--primary-color);
+    transform: translateY(-3px);/*translate to the top by 3 px*/
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border-color: var(--white);
+    color: var(--white);
+}
+
+.btn-secondary:hover {
+    background-color: var(--white);
+    color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* =========================================
+   3. HEADER & NAVIGATION
+   ========================================= */
+.main-header {
+    position: fixed;/*This makes a header bar stick to the top of the page, visible at all times while scrolling.*/
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px); /*the header is fixed on the top when scrolling ,if there is content behind it , it will be blur with 10px*/
+    border-bottom: 1px solid var(--glass-border);
+    padding: 15px 0;/*vertical :15px*/
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;/*horizontally 20px*/
+} 
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px; /*space between children*/
+    font-size: 1.5rem; /*24px = 16*1.5*/
+    font-weight: 700;
+    color: var(--white);
+}
+
+.logo img {
+    height: 50px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px; /*space space between ul children */
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-links a:hover, /* The user moves the mouse pointer over the link (without clicking).*/
+.nav-links a.active {/*The link is being clicked (the moment between pressing the mouse button down and releasing it). => Used to style links during the click action.*/
+    color: var(--primary-color);
+}
+
+.nav-links a.btn-nav { /*override the .nav-links a style */
+    background-color: var(--primary-color);
+    color: var(--white); 
+    padding: 8px 20px;
+    border-radius: 20px;
+}
+
+.nav-links a.btn-nav:hover {
+    background-color: var(--secondary-color) ;
+}
+
+.hamburger {
+    display: none;/*remove it from DOM temprerary*/
+    font-size: 1.5rem;/*24px*/
+    cursor: pointer;
+    color: var(--white);
+}
+
+.nav-toggle {
+    display: none;
+}
+
+/* =========================================
+   4. HERO SECTION
+   ========================================= */
+.hero {
+    height: 100vh;
+    background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('../images/cover.png');/*top to bottom*/
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;/*vertical*/
+    position: relative;
+    margin-top: -70px; /* Offset fixed header*/
+    padding-top: 70px;
+}
+
+.hero-content {
+    max-width: 800px;
+    animation: fadeIn 1s ease-out; /* the name of the animation (defined in @keyframes).*/
+}
+
+.top-title {
+    font-size: clamp(1rem, 1.2vw, 1.2rem); /* scales between ~16px and 19.2px */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+
+.title {
+    font-size: clamp(2rem, 5vw, 3.5rem); /* scales between ~32px and 56px */
+    line-height: 1.2; /*space between each line*/
+    margin-bottom: 25px;
+    color: var(--white);
+}
+
+.description {
+    font-size: clamp(1rem, 1.2vw, 1.2rem); /* scales between ~16px and 19.2px */
+    margin-bottom: 40px;
+    color: var(--text-muted);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* =========================================
+   5. ABOUT SECTION
+   ========================================= */
+ .about {
+    padding: 100px 0;/*vertical padding 100px*/
+    background-color: var(--dark-bg);
+}
+
+.about .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;/*space between colmun*/
+}
+
+.about-image {
+    flex: 1;/* each child takes equal width */
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition);
+}
+
+.about-image:hover img {
+    transform: scale(1.02);/*scales the element to 102% of its original size in both width and height.*/
+}
+
+.about-text {
+    flex: 1;
+}
+
+.subtitle {
+    font-size: clamp(1.5rem, 1.5vw + 0.5rem, 1.8rem);
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.skills-list {
+    list-style: none;
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);/*Create 2 columns.Each column gets 1 fraction unit (1fr) of the available space.*/
+    gap: 15px;/*gap between each element x and y*/
+
+}
+
+.skills-list li {
+    display: flex;
+    align-items: center;/*center in y-axe*/
+    gap: 10px;/*space between icon and the text*/
+    font-size: clamp(0.8rem, 1vw + 0.5rem, 1.2rem);
+}
+
+.skills-list i {
+    color: var(--accent);
+}
+
+/* =========================================
+   6. SERVICES SECTION
+   ========================================= */
+.services {
+    padding: 100px 0;
+    background-color: var(--dark-surface);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--glass-bg);
+    padding: 40px 30px;/*vertically 40px horizontally 30px*/
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-10px);/*translate to top by 10px*/
+}
+
+.icon-box {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 25px;
+    background: rgba(86, 53, 221, 0.1); /* light primary*/
+    border-radius: 50%;
+    /*center the element*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-box img {
+    width: 40px;
+}
+
+.service-card h3 {
+    font-size: 1.5rem;/*24px*/
+    margin-bottom: 15px;
+    color: var(--white);
+}
+
+.service-card p {
+    color: var(--text-muted);
+}
+
+/* =========================================
+   7. PRICING SECTION
+   ========================================= */
+.pricing {
+    padding: 100px 0;
+    background-color: var(--dark-bg);
+
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));/*The grid will automatically create as many columns as fit in the container, and each column will be at least 300px wide but can stretch to share the remaining space equally (1fr).*/
+    gap: 30px;
+}
+
+.pricing-card {
+    background: var(--dark-surface);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid var(--glass-border);
+    position: relative;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card.popular {
+    background: linear-gradient(145deg, rgba(86, 53, 221, 0.1), rgba(10,10,10,1));
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+    z-index: 2;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+}
+
+.pricing-card.popular:hover {/*We need the second rule because the “popular” card should have a stronger hover effect (zoom + lift) to visually highlight it, while the regular cards only lift. It’s a way to emphasize the featured option.*/
+    transform: scale(1.05) translateY(-10px);
+}
+
+.badge {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    background: var(--accent);
+    color: #000;
+    padding: 5px 15px;/*vertical 5px horizontal 15px*/
+    border-radius: 20px;
+    font-size: 0.8rem;/*12.8*/
+    font-weight: 700;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 20px;
+}
+
+.card-header h3 {
+    font-size: 1.5rem;/*24px*/
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 3rem;/*48px*/
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 5px;
+}
+
+.price span {
+    font-size: 1rem;/*16px*/
+    color: var(--text-muted);
+}
+
+.pricing-card .features {
+    list-style: none;
+    margin-bottom: 40px;/*space between feature div and button get started*/
+    flex-grow: 1;/* Pushes button to bottom */
+}
+
+.pricing-card .features li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+}
+
+.pricing-card .features i {
+    color: var(--primary-color);
+}
+
+.pricing-card button {
+    width: 100%;
+}
+
+/* =========================================
+   8. CONTACT SECTION
+   ========================================= */
+.contact {
+    padding: 100px 0;/*vertical 100px*/
+    background-color: var(--dark-surface);
+
+}
+
+.contact-wrapper {
+    display: flex;
+    gap: 50px;
+    background: var(--dark-bg);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow);
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    font-size: 1.1rem;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.contact-form {
+    flex: 1;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 15px;
+    background: var(--dark-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--white);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* =========================================
+   9. FOOTER
+   ========================================= */
+.main-footer {
+    background: var(--dark-bg);
+    padding: 30px 0;
+    border-top: 1px solid var(--glass-border);
+}
+
+.main-footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   10. MEDIA QUERIES (RESPONSIVENESS)
+   ========================================= */
+
+/*when open website or reload it the element is start from opacity 0 to 1 and tralate from 20px on the bottom of the element to 0px it's origin place*/
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+    .about .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .skills-list {
+        justify-content: center;
+    }
+    
+    .contact-wrapper {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: none;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%; /*parent height*/
+        left: 0;
+        width: 100%;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--glass-border);
+        text-align: center;
+    }
+
+    .nav-toggle:checked ~ .nav-links {
+        display: flex;
+        animation: fadeIn 0.3s ease-out;
+    }
+    
+    .hamburger {
+        display: block;
+        cursor: pointer;
+        font-size: 1.5rem;/*24px*/
+        color: var(--white);
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+    
+    .main-footer .container {
+        flex-direction: column-reverse;
+        gap: 20px;
+    }
+    
+    .pricing-card.popular {
+        transform: scale(1); /* Reset scaling on mobile*/
+    }
+    
+    .pricing-card.popular:hover {
+        transform: translateY(-10px);/*translate to the top by 10px*/
+    }
+}
+
+@media (max-width:550px) {
+    .contact .container {
+        padding: 0;
+    }
+
+}
+
+@media (max-width:594px) {
+    .title-break-line{
+        display: none;
+    }
+}
